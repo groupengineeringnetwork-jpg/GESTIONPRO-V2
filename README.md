@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # GESTIONPRO — MVP SaaS de gestion PME
 
 Application web multi-entreprises pour suivre les produits, stocks, ventes, clients et dépenses. Interface en français, montants en FCFA par défaut.
@@ -67,3 +68,7 @@ Ce dépôt est un MVP de démonstration/test, pas encore une version prête à a
 - `requirements.txt` : dépendances Python
 
 Vérification rapide : http://127.0.0.1:8000/health doit retourner `{"status":"ok","app":"GESTIONPRO","version":"0.1.0"}`.
+=======
+# GESTIONPRO-V2
+Application SaaS de gestion commerciale et financière pour PME. Visibility
+>>>>>>> ff021e63c61f9187d7c50721b30a6df3bd4abb88
