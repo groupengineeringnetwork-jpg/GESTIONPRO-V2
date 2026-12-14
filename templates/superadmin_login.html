@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Super Admin - GESTIONPRO</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #10243d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .login-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            width: 340px;
+            max-width: 85%;
+            box-shadow: 0 15px 40px #0005;
+        }
+        h1 { color: #10243d; text-align: center; }
+        p { color: #777; text-align: center; }
+        input, button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 14px;
+            box-sizing: border-box;
+            border-radius: 7px;
+        }
+        input { border: 1px solid #ddd; }
+        button {
+            background: #c6a76a;
+            color: #10243d;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .error { color: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>GESTIONPRO</h1>
+        <p>Espace Super Administrateur</p>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="/superadmin/login">
+            <input type="email" name="email"
+                   placeholder="Adresse e-mail" required>
+            <input type="password" name="password"
+                   placeholder="Mot de passe" required>
+            <button type="submit">Se connecter</button>
+        </form>
+    </div>
+</body>
+</html>

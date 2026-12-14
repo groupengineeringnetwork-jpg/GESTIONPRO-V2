@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administration - GESTIONPRO</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            color: #25364a;
+        }
+        header {
+            background: #10243d;
+            color: white;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { margin: 0; font-size: 22px; }
+        header span { color: #c6a76a; }
+        main { padding: 30px; max-width: 1200px; margin: auto; }
+        .welcome { margin-bottom: 25px; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000b;
+        }
+        .card p { color: #788697; margin: 0 0 10px; }
+        .card strong { font-size: 30px; color: #10243d; }
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 28px;
+            overflow-x: auto;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e8edf2;
+            text-align: left;
+        }
+        th { color: #788697; font-size: 13px; }
+        .empty { color: #788697; padding: 20px 0; }
+        @media(max-width:600px) {
+            header { padding: 18px; }
+            main { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>GESTIONPRO <span>SUPER ADMIN</span></h1>
+    <div>Administration centrale</div>
+</header>
+
+<main>
+    <div class="welcome">
+        <h2>Bienvenue, {{ admin.full_name }}</h2>
+        <p>Gestion générale de la plateforme GESTIONPRO.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <p>Entreprises inscrites</p>
+            <strong>{{ total_companies }}</strong>
+        </div>
+        <div class="card">
+            <p>Utilisateurs enregistrés</p>
+            <strong>{{ total_users }}</strong>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Entreprises clientes</h2>
+
+        {% if companies %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Entreprise</th>
+                    <th>Date de création</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for company in companies %}
+                <tr>
+                    <td>{{ company.id }}</td>
+                    <td>{{ company.name }}</td>
+                    <td>{{ company.created_at if company.created_at else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Aucune entreprise enregistrée pour le moment.</p>
+        {% endif %}
+    </div>
+</main>
+</body>
+</html>
