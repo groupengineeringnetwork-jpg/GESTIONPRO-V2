@@ -1,15 +1,22 @@
-<<<<<<< HEAD
-# GESTIONPRO — MVP SaaS de gestion PME
+# GESTIONPRO V2 — SaaS de gestion des PME
 
-Application web multi-entreprises pour suivre les produits, stocks, ventes, clients et dépenses. Interface en français, montants en FCFA par défaut.
+Application web multi-entreprises pour la gestion commerciale et financière des PME en Afrique.
 
-## 1. Prérequis
+Interface en français et devise FCFA par défaut.
+
+## Fonctionnalités
+- Gestion des entreprises et utilisateurs
+- Gestion des produits et stocks
+- Gestion des ventes
+- Gestion des clients
+- Gestion des dépenses
+- Tableau de bord de gestion
+
+## Prérequis
 - Python 3.10 ou plus récent
 - Visual Studio Code (facultatif)
-- Connexion Internet au premier lancement pour installer les dépendances
 
-## 2. Installation sous Windows
-Ouvrir PowerShell dans le dossier `gestionpro` puis exécuter :
+## Installation sous Windows
 
 ```powershell
 py -m venv .venv
@@ -26,7 +33,7 @@ Si PowerShell bloque l'activation :
 .venv\Scripts\python.exe -m uvicorn main:app --reload
 ```
 
-## 3. Installation sous macOS / Linux
+## Installation sous Linux / macOS
 
 ```bash
 python3 -m venv .venv
@@ -35,40 +42,39 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-Ouvrir ensuite http://127.0.0.1:8000 et créer le compte de la première entreprise.
+Ouvrir ensuite : http://127.0.0.1:8000
 
-## 4. Parcours de test
-1. Créer une entreprise et un compte administrateur.
-2. Aller dans **Produits & stock** et ajouter un article (ex. Eau minérale, quantité 20, prix 500).
-3. Ajouter un client dans **Clients**.
-4. Enregistrer une vente de 2 unités dans **Ventes** : le stock doit passer à 18.
-5. Ajouter une dépense dans **Dépenses**.
-6. Revenir au tableau de bord : les indicateurs sont calculés à partir des ventes et dépenses enregistrées.
+## Vérification de santé
 
-## 5. Données et isolation
-- La base locale SQLite est créée automatiquement dans `gestionpro.db`.
-- Les données métiers sont filtrées par entreprise (`company_id`) dans les routes de l'application.
-- Chaque utilisateur créé via l'inscription reçoit son propre espace entreprise.
-- Pour réinitialiser les données de test, arrêter le serveur et supprimer `gestionpro.db`.
+L'adresse suivante doit retourner :
 
-## 6. Préparation avant mise en production
-Ce dépôt est un MVP de démonstration/test, pas encore une version prête à accueillir des clients payants. Avant toute mise en ligne publique :
-- définir `SESSION_SECRET` avec une valeur aléatoire forte et garder ce secret confidentiel ;
-- activer HTTPS et `COOKIE_SECURE=true` ;
-- utiliser PostgreSQL via `DATABASE_URL` ;
-- ajouter une protection CSRF aux formulaires, limitation des tentatives de connexion, réinitialisation du mot de passe et journal d'audit ;
-- mettre en place sauvegardes, surveillance, tests automatisés et politique de confidentialité ;
-- faire auditer l'isolation multi-entreprises et les permissions ;
-- intégrer un prestataire de paiement Mobile Money et vérifier les notifications de paiement côté serveur avant d'activer les abonnements.
+http://127.0.0.1:8000/health
 
-## 7. Architecture
-- `main.py` : modèles de données, authentification et routes FastAPI
-- `templates/` : pages HTML Jinja2
-- `static/style.css` : interface responsive
-- `requirements.txt` : dépendances Python
+```json
+{"status":"ok","app":"GESTIONPRO","version":"0.1.0"}
+```
 
-Vérification rapide : http://127.0.0.1:8000/health doit retourner `{"status":"ok","app":"GESTIONPRO","version":"0.1.0"}`.
-=======
-# GESTIONPRO-V2
-Application SaaS de gestion commerciale et financière pour PME. Visibility
->>>>>>> ff021e63c61f9187d7c50721b30a6df3bd4abb88
+## Architecture
+
+- `main.py` : application FastAPI, authentification et routes.
+- `templates/` : pages HTML Jinja2.
+- `static/style.css` : interface graphique.
+- `requirements.txt` : dépendances Python.
+
+## Configuration de production
+
+Variables d'environnement :
+
+- `SESSION_SECRET` : secret de session.
+- `DATABASE_URL` : adresse de la base de données.
+- `COOKIE_SECURE` : activation des cookies sécurisés.
+- `SUPERADMIN_EMAIL` : adresse du super administrateur.
+- `SUPERADMIN_PASSWORD` : mot de passe du super administrateur.
+
+Ne jamais publier les mots de passe ou secrets dans GitHub.
+
+## Déploiement
+
+Hébergement Cloud prévu sur Render.
+
+GESTIONPRO V2 est un MVP en évolution. Une vérification de sécurité, des sauvegardes et des tests sont nécessaires avant une commercialisation à grande échelle.
