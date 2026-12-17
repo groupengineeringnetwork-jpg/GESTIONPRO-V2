@@ -141,7 +141,21 @@ def ensure_superadmin():
 
 
 ensure_superadmin()
+def check_superadmin():
+    db = SessionLocal()
+    try:
+        email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
+        user = db.query(User).filter(User.email == email).first()
 
+        if user:
+            print("GESTIONPRO ADMIN FOUND:", user.email, user.role)
+        else:
+            print("GESTIONPRO ADMIN NOT FOUND")
+    finally:
+        db.close()
+
+
+check_superadmin()
 def get_db():
     db = SessionLocal()
     try:
