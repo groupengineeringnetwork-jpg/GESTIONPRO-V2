@@ -97,6 +97,7 @@ def verify_password(password: str, stored: str) -> bool:
 
 
 
+
 def ensure_superadmin():
     email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
     password = os.getenv("SUPERADMIN_PASSWORD", "")
@@ -114,9 +115,87 @@ def ensure_superadmin():
             User.email == email
         ).first()
 
-            if existing:
-        existing.role = "superadmin"
+        if existing:
+            existing.role = "superadmin"
+            db.commit()
+            print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
+            return
+
+        company = Company(
+            name="GESTIONPRO Administration",
+            currency="FCFA"
+        )
+
+        db.add(company)
+        db.flush()
+
+        admin = User(
+            company_id=company.id,
+            full_name="Super Administrateur",
+            email=email,
+            password_hash=hash_password(password),
+            role="superadmin"
+        )
+
+        db.add(admin)
         db.commit()
+        print("GESTIONPRO ADMIN: COMPTE CREE")
+
+    except Exception as e:
+        db.rollback()
+        print("GESTIONPRO ADMIN ERROR:", str(e))
+        raise
+
+    finally:
+        db.close()
+
+
+def check_superadmin():
+    db = SessionLocal()
+    try:
+        email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
+        user = db.query(User).filter(User.email == email).first()
+
+        if user:
+            print("GESTIONPRO ADMIN FOUND:", user.email, user.role)
+        else:
+            print("GESTIONPRO ADMIN NOT FOUND")
+    finally:
+        db.close()
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+def current_user(request: Request, db: Session = Depends(get_db)):
+    user_id = request.session.get('user_id')
+    if not user_id:
+        return None
+    return db.query(User).filter(User.id == user_id).first()
+
+
+def require_user(request: Request, db: Session = Depends(get_db)):
+    user = current_user(request, db)
+    if not user:
+        raise HTTPException(status_code=401, detail='Connexion requise')
+    return user
+
+
+def require_superadmin(request: Request, db: Session = Depends(get_db)):
+    user = current_user(request, db)
+    if not user or user.role != "superadmin":
+        raise HTTPException(status_code=403, detail="Accès réservé au Super Admin")
+    return user
+
+
+def page(request: Request, name: str, user=None, **context):
+    return templates.TemplateResponse(name, {'request': request, 'user': user, **context})
+
         print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
         return
 
