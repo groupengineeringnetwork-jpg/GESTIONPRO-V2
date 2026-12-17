@@ -164,7 +164,12 @@ def check_superadmin():
 ensure_superadmin()
 check_superadmin()
 
-
+   def get_db()
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()     
 def current_user(request: Request, db: Session = Depends(get_db)):
     user_id = request.session.get('user_id')
     if not user_id:
