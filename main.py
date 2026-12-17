@@ -181,6 +181,12 @@ def current_user(request: Request, db: Session = Depends(get_db)):
 
 
 def require_user(request: Request, db: Session = Depends(get_db)):
+
+def require_superadmin(request: Request, db: Session = Depends(get_db)):
+    user = current_user(request, db)
+    if not user or user.role != "superadmin":
+        raise HTTPException(status_code=403, detail="Accès réservé au Super Admin")
+    return user
     user = current_user(request, db)
     if not user:
         raise HTTPException(status_code=401, detail='Connexion requise')
