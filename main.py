@@ -101,8 +101,10 @@ def ensure_superadmin():
     password = os.getenv("SUPERADMIN_PASSWORD", "")
 
     if not email or not password:
-        return
-
+    print("GESTIONPRO ADMIN: VARIABLES MANQUANTES")
+    print("EMAIL PRESENT:", bool(email))
+    print("PASSWORD PRESENT:", bool(password))
+    return
     db = SessionLocal()
 
     try:
