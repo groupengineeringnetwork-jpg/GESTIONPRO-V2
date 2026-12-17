@@ -115,8 +115,10 @@ def ensure_superadmin():
         ).first()
 
         if existing:
-            print("GESTIONPRO ADMIN: COMPTE DEJA EXISTANT")
-            return
+    existing.role = "superadmin"
+    db.commit()
+    print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
+    return
 
         company = Company(
             name="GESTIONPRO Administration",
