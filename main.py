@@ -98,7 +98,8 @@ def verify_password(password: str, stored: str) -> bool:
 
 
 
-def ensure_superadmin():
+
+:
     email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
     password = os.getenv("SUPERADMIN_PASSWORD", "")
 
@@ -148,6 +149,7 @@ def ensure_superadmin():
 
     finally:
         db.close()
+
 
 
 def check_superadmin():
