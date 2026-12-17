@@ -98,14 +98,10 @@ def verify_password(password: str, stored: str) -> bool:
             240000
         )
         return hmac.compare_digest(digest.hex(), digest_hex)
-    except Exception:
+        except Exception:
         return False
 
 
-
-
-
-:
 def ensure_superadmin():
     email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
     password = os.getenv("SUPERADMIN_PASSWORD", "")
