@@ -114,11 +114,11 @@ def ensure_superadmin():
             User.email == email
         ).first()
 
-        if existing:
-    existing.role = "superadmin"
-    db.commit()
-    print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
-    return
+            if existing:
+        existing.role = "superadmin"
+        db.commit()
+        print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
+        return
 
         company = Company(
             name="GESTIONPRO Administration",
