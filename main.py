@@ -91,14 +91,17 @@ def hash_password(password: str) -> str:
 def verify_password(password: str, stored: str) -> bool:
     try:
         salt_hex, digest_hex = stored.split('$', 1)
+
         digest = hashlib.pbkdf2_hmac(
             'sha256',
             password.encode(),
             bytes.fromhex(salt_hex),
             240000
         )
+
         return hmac.compare_digest(digest.hex(), digest_hex)
-        except Exception:
+
+    except Exception:
         return False
 
 
