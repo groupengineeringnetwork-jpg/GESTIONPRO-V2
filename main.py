@@ -131,7 +131,7 @@ def ensure_superadmin():
             full_name="Super Administrateur",
             email=email,
             password_hash=hash_password(password),
-            role="admin"
+          role="superadmin"
         )
 
         db.add(admin)
