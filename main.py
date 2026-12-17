@@ -81,18 +81,24 @@ app.mount('/static', StaticFiles(directory=BASE_DIR / 'static'), name='static')
 templates = Jinja2Templates(directory=BASE_DIR / 'templates')
 
 
+
 def hash_password(password: str) -> str:
     salt = secrets.token_bytes(16)
     digest = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 240000)
     return salt.hex() + '$' + digest.hex()
 
-def verify_password(password: str, stored: str) -> bool:
+
+def (password: str, stored: str) -> bool:
     try:
         salt_hex, digest_hex = stored.split('$', 1)
-        digest = hashlib.pbkdf2_hmac('sha256', password.encode(), bytes.fromhex(salt_hex), 240000)
+        digest = hashlib.pbkdf2_hmac(
+            'sha256',
+            password.encode(),
+            bytes.fromhex(salt_hex),
+            240000
+        )
         return hmac.compare_digest(digest.hex(), digest_hex)
     except Exception:
-        return False 
         return False
 
 
@@ -309,7 +315,7 @@ def register(request: Request, company_name: str=Form(...), full_name: str=Form(
 @app.post('/login')
 def login(request: Request, email: str=Form(...), password: str=Form(...), db: Session=Depends(get_db)):
     user = db.query(User).filter(User.email == email.strip().lower()).first()
-    if not user or not verify_password(password, user.password_hash):
+    if not user or not (password, user.password_hash):
         return page(request, 'login.html', error='Identifiants incorrects.')
     request.session.clear(); request.session['user_id'] = user.id
     return RedirectResponse('/', status_code=303)
