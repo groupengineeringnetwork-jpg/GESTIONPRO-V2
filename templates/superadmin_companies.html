@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Gestion des entreprises - GESTIONPRO{% endblock %}
+
+{% block heading %}Gestion des entreprises{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h3>Entreprises enregistrées</h3>
+            <p>Liste de toutes les entreprises inscrites sur GESTIONPRO.</p>
+        </div>
+        <strong>{{ companies|length }} entreprise(s)</strong>
+    </div>
+
+    {% if companies %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Identifiant</th>
+                    <th>Nom de l'entreprise</th>
+                    <th>Devise</th>
+                    <th>Date de création</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for company in companies %}
+                <tr>
+                    <td>{{ company.id }}</td>
+                    <td>{{ company.name }}</td>
+                    <td>{{ company.currency }}</td>
+                    <td>{{ company.created_at.strftime('%d/%m/%Y') if company.created_at else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">Aucune entreprise enregistrée.</div>
+    {% endif %}
+</section>
+{% endblock %}
