@@ -107,13 +107,13 @@ def verify_password(password: str, stored: str) -> bool:
 
 :
   def ensure_superadmin():
-    email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
-    password = os.getenv("SUPERADMIN_PASSWORD", "")
+      email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
+      password = os.getenv("SUPERADMIN_PASSWORD", "")
 
-    if not email or not password:
-        print("GESTIONPRO ADMIN: VARIABLES MANQUANTES")
-        print("EMAIL PRESENT:", bool(email))
-        print("PASSWORD PRESENT:", bool(password))
+  if not email or not password:
+          print("GESTIONPRO ADMIN: VARIABLES MANQUANTES")
+          print("EMAIL PRESENT:", bool(email))
+          print("PASSWORD PRESENT:", bool(password))
         return
     db = SessionLocal()
 
