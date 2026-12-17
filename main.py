@@ -307,7 +307,19 @@ def add_expense(label: str=Form(...), amount: float=Form(...), category: str=For
     if amount <= 0: raise HTTPException(400, 'Le montant doit être positif.')
     db.add(Expense(company_id=user.company_id, label=label.strip(), amount=amount, category=category.strip())); db.commit()
     return RedirectResponse('/expenses', status_code=303)
-
+@app.get('/superadmin/companies', response_class=HTMLResponse)
+def superadmin_companies(
+    request: Request,
+    user=Depends(require_superadmin),
+    db: Session = Depends(get_db)
+):
+    companies = db.query(Company).order_by(Company.created_at.desc()).all()
+    return page(
+        request,
+        'superadmin_companies.html',
+        user,
+        companies=companies
+    )
 @app.get('/health')
 def health():
     return {'status':'ok','app':'GESTIONPRO','version':'0.1.0'}
