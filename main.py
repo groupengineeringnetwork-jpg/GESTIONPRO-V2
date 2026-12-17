@@ -176,8 +176,8 @@ def current_user(request: Request, db: Session = Depends(get_db)):
     return db.query(User).filter(User.id == user_id).first()
 
 
-ensure_superadmin()
-check_superadmin()
+
+
 def require_user(request: Request, db: Session = Depends(get_db)):
     user = current_user(request, db)
     if not user:
@@ -303,3 +303,36 @@ def add_expense(label: str=Form(...), amount: float=Form(...), category: str=For
 @app.get('/health')
 def health():
     return {'status':'ok','app':'GESTIONPRO','version':'0.1.0'}
+
+@app.get('/health')
+def health():
+    return {'status':'ok','app':'GESTIONPRO','version':'0.1.0'}
+
+@app.get('/health')
+def health():
+    return {'status':'ok','app':'GESTIONPRO','version':'0.1.0'}
+
+@app.get('/health')
+def health():
+    return {'status':'ok','app':'GESTIONPRO','version':'0.1.0'}
+@app.get('/health')
+def health():
+    return {'status':'ok','app':'GESTIONPRO','version':'0.1.0'}
+@app.get('/health')
+def health():
+    return {'status':'ok','app':'GESTIONPRO','version':'0.1.0'}
+@app.get('/health')
+def health():
+    return {'status':'ok','app':'GESTIONPRO','version':'0.1.0'}
+    
+ensure_superadmin()
+check_superadmin()
+
+
+
+
+
+
+
+
+
