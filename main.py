@@ -92,7 +92,55 @@ def verify_password(password: str, stored: str) -> bool:
         digest = hashlib.pbkdf2_hmac('sha256', password.encode(), bytes.fromhex(salt_hex), 240000)
         return hmac.compare_digest(digest.hex(), digest_hex)
     except Exception:
-        return False
+        return False 
+     return False
+
+
+def ensure_superadmin():
+    email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
+    password = os.getenv("SUPERADMIN_PASSWORD", "")
+
+    if not email or not password:
+        return
+
+    db = SessionLocal()
+
+    try:
+        existing = db.query(User).filter(
+            User.email == email
+        ).first()
+
+        if existing:
+            return
+
+        company = Company(
+            name="GESTIONPRO Administration",
+            currency="FCFA"
+        )
+
+        db.add(company)
+        db.flush()
+
+        admin = User(
+            company_id=company.id,
+            full_name="Super Administrateur",
+            email=email,
+            password_hash=hash_password(password),
+            role="admin"
+        )
+
+        db.add(admin)
+        db.commit()
+
+    except Exception:
+        db.rollback()
+        raise
+
+    finally:
+        db.close()
+
+
+ensure_superadmin()
 
 def get_db():
     db = SessionLocal()
