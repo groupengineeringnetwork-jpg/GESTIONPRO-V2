@@ -88,7 +88,7 @@ def hash_password(password: str) -> str:
     return salt.hex() + '$' + digest.hex()
 
 
-def (password: str, stored: str) -> bool:
+def verify_password(password: str, stored: str) -> bool:
     try:
         salt_hex, digest_hex = stored.split('$', 1)
         digest = hashlib.pbkdf2_hmac(
