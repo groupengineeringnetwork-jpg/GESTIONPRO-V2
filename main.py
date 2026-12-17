@@ -96,15 +96,17 @@ def verify_password(password: str, stored: str) -> bool:
         return False
 
 
+
 def ensure_superadmin():
     email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
     password = os.getenv("SUPERADMIN_PASSWORD", "")
 
     if not email or not password:
-    print("GESTIONPRO ADMIN: VARIABLES MANQUANTES")
-    print("EMAIL PRESENT:", bool(email))
-    print("PASSWORD PRESENT:", bool(password))
-    return
+        print("GESTIONPRO ADMIN: VARIABLES MANQUANTES")
+        print("EMAIL PRESENT:", bool(email))
+        print("PASSWORD PRESENT:", bool(password))
+        return
+
     db = SessionLocal()
 
     try:
@@ -113,6 +115,7 @@ def ensure_superadmin():
         ).first()
 
         if existing:
+            print("GESTIONPRO ADMIN: COMPTE DEJA EXISTANT")
             return
 
         company = Company(
@@ -133,16 +136,17 @@ def ensure_superadmin():
 
         db.add(admin)
         db.commit()
+        print("GESTIONPRO ADMIN: COMPTE CREE")
 
-    except Exception:
+    except Exception as e:
         db.rollback()
+        print("GESTIONPRO ADMIN ERROR:", str(e))
         raise
 
     finally:
         db.close()
 
 
-ensure_superadmin()
 def check_superadmin():
     db = SessionLocal()
     try:
@@ -157,13 +161,9 @@ def check_superadmin():
         db.close()
 
 
+ensure_superadmin()
 check_superadmin()
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+
 
 def current_user(request: Request, db: Session = Depends(get_db)):
     user_id = request.session.get('user_id')
