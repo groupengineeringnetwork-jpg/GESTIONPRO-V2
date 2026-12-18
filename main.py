@@ -157,7 +157,6 @@ def ensure_superadmin():
     finally:
         db.close()
 
-
 def check_superadmin():
     db = SessionLocal()
     try:
