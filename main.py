@@ -204,14 +204,7 @@ def page(request: Request, name: str, user=None, **context):
     return templates.TemplateResponse(name, {'request': request, 'user': user, **context})
 
 
-    except Exception as e:
-        db.rollback()
-        print("GESTIONPRO ADMIN ERROR:", str(e))
-        raise
-
-    finally:
-        db.close()
-
+   
 
 def check_superadmin():
     db = SessionLocal()
