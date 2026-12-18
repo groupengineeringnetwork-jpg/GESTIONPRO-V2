@@ -116,10 +116,7 @@ def ensure_superadmin():
         print("PASSWORD PRESENT:", bool(password))
         return
 
-    db = SessionLocal()
-
-  
-
+        db = SessionLocal()
 
     try:
         existing = db.query(User).filter(
@@ -131,6 +128,7 @@ def ensure_superadmin():
             db.commit()
             print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
             return
+        
 
         company = Company(
             name="GESTIONPRO Administration",
