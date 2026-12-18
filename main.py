@@ -122,7 +122,7 @@ def ensure_superadmin():
         existing = db.query(User).filter(
             User.email == email
         ).first()
-        if existing:
+               if existing:
             existing.role = "superadmin"
             db.commit()
             print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
@@ -132,7 +132,6 @@ def ensure_superadmin():
             name="GESTIONPRO Administration",
             currency="FCFA"
         )
-
         db.add(company)
         db.flush()
 
