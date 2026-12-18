@@ -116,13 +116,12 @@ def ensure_superadmin():
         print("PASSWORD PRESENT:", bool(password))
         return
 
-      db = SessionLocal()
+    db = SessionLocal()
 
-    try::
+    try:
         existing = db.query(User).filter(
             User.email == email
         ).first()
-
         if existing:
             existing.role = "superadmin"
             db.commit()
