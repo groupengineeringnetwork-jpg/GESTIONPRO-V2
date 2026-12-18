@@ -118,8 +118,8 @@ def ensure_superadmin():
 
     db = SessionLocal()
 
-    try:
-                existing = db.query(User).filter(
+        try:
+        existing = db.query(User).filter(
             User.email == email
         ).first()
 
