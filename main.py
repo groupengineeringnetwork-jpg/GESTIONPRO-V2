@@ -114,9 +114,9 @@ def ensure_superadmin():
         print("GESTIONPRO ADMIN: VARIABLES MANQUANTES")
         print("EMAIL PRESENT:", bool(email))
         print("PASSWORD PRESENT:", bool(password))
-        return
+              return
 
-        db = SessionLocal()
+    db = SessionLocal()
 
     try:
         existing = db.query(User).filter(
