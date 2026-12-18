@@ -133,6 +133,7 @@ def ensure_superadmin():
             name="GESTIONPRO Administration",
             currency="FCFA"
         )
+
         db.add(company)
         db.flush()
 
