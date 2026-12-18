@@ -118,44 +118,7 @@ def ensure_superadmin():
 
     db = SessionLocal()
 
-    try:
-        existing = db.query(User).filter(
-            User.email == email
-        ).first()
-
-        if existing:
-            existing.role = "superadmin"
-            db.commit()
-            print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
-            return
-
-        company = Company(
-            name="GESTIONPRO Administration",
-            currency="FCFA"
-        )
-
-        db.add(company)
-        db.flush()
-
-        admin = User(
-            company_id=company.id,
-            full_name="Super Administrateur",
-            email=email,
-            password_hash=hash_password(password),
-            role="superadmin"
-        )
-
-        db.add(admin)
-        db.commit()
-        print("GESTIONPRO ADMIN: COMPTE CREE")
-
-    except Exception as e:
-        db.rollback()
-        print("GESTIONPRO ADMIN ERROR:", str(e))
-        raise
-
-    finally:
-        db.close()
+  
 
 
     try:
