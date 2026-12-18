@@ -148,7 +148,6 @@ def ensure_superadmin():
         db.add(admin)
         db.commit()
         print("GESTIONPRO ADMIN: COMPTE CREE")
-
     except Exception as e:
         db.rollback()
         print("GESTIONPRO ADMIN ERROR:", str(e))
