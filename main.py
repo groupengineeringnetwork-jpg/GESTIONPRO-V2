@@ -116,7 +116,7 @@ def ensure_superadmin():
         print("PASSWORD PRESENT:", bool(password))
         return
 
-        db = SessionLocal()
+    db = SessionLocal()
 
     try:
         existing = db.query(User).filter(
@@ -156,7 +156,6 @@ def ensure_superadmin():
 
     finally:
         db.close()
-
 
 
 def check_superadmin():
