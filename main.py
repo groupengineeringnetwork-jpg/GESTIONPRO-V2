@@ -128,7 +128,6 @@ def ensure_superadmin():
             db.commit()
             print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
             return
-        
 
         company = Company(
             name="GESTIONPRO Administration",
