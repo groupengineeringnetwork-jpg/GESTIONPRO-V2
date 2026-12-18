@@ -110,7 +110,7 @@ def ensure_superadmin():
     email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
     password = os.getenv("SUPERADMIN_PASSWORD", "")
 
-        if not email or not password:
+    if not email or not password:
         print("GESTIONPRO ADMIN: VARIABLES MANQUANTES")
         print("EMAIL PRESENT:", bool(email))
         print("PASSWORD PRESENT:", bool(password))
