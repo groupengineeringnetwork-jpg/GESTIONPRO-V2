@@ -203,27 +203,7 @@ def require_superadmin(request: Request, db: Session = Depends(get_db)):
 def page(request: Request, name: str, user=None, **context):
     return templates.TemplateResponse(name, {'request': request, 'user': user, **context})
 
-        print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
-        return
-
-        company = Company(
-            name="GESTIONPRO Administration",
-            currency="FCFA"
-        )
-
-        db.add(company)
-        db.flush()
-
-        admin = User(
-            company_id=company.id,
-            full_name="Super Administrateur",
-            email=email,
-            password_hash=hash_password(password),
-          role="superadmin"
-        )
-
-        db.add(admin)
-        db.commit()
+       
         print("GESTIONPRO ADMIN: COMPTE CREE")
 
     except Exception as e:
