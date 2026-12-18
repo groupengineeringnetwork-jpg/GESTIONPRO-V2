@@ -105,6 +105,7 @@ def verify_password(password: str, stored: str) -> bool:
         return False
 
 
+
 def ensure_superadmin():
     email = os.getenv("SUPERADMIN_EMAIL", "").strip().lower()
     password = os.getenv("SUPERADMIN_PASSWORD", "")
@@ -114,7 +115,48 @@ def ensure_superadmin():
         print("EMAIL PRESENT:", bool(email))
         print("PASSWORD PRESENT:", bool(password))
         return
+
     db = SessionLocal()
+
+    try:
+        existing = db.query(User).filter(
+            User.email == email
+        ).first()
+
+        if existing:
+            existing.role = "superadmin"
+            db.commit()
+            print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
+            return
+
+        company = Company(
+            name="GESTIONPRO Administration",
+            currency="FCFA"
+        )
+
+        db.add(company)
+        db.flush()
+
+        admin = User(
+            company_id=company.id,
+            full_name="Super Administrateur",
+            email=email,
+            password_hash=hash_password(password),
+            role="superadmin"
+        )
+
+        db.add(admin)
+        db.commit()
+        print("GESTIONPRO ADMIN: COMPTE CREE")
+
+    except Exception as e:
+        db.rollback()
+        print("GESTIONPRO ADMIN ERROR:", str(e))
+        raise
+
+    finally:
+        db.close()
+
 
     try:
         existing = db.query(User).filter(
