@@ -119,15 +119,15 @@ def ensure_superadmin():
     db = SessionLocal()
 
     try:
-        existing = db.query(User).filter(
+                existing = db.query(User).filter(
             User.email == email
-               ).first()
+        ).first()
 
         if existing:
             existing.role = "superadmin"
             db.commit()
             print("GESTIONPRO ADMIN: ROLE SUPERADMIN MIS A JOUR")
-            return 
+            return
 
         company = Company(
             name="GESTIONPRO Administration",
