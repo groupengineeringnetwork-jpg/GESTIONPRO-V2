@@ -203,8 +203,6 @@ def require_superadmin(request: Request, db: Session = Depends(get_db)):
 def page(request: Request, name: str, user=None, **context):
     return templates.TemplateResponse(name, {'request': request, 'user': user, **context})
 
-       
-        print("GESTIONPRO ADMIN: COMPTE CREE")
 
     except Exception as e:
         db.rollback()
